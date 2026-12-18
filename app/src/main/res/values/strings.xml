@@ -30,4 +30,9 @@
     <string name="notifications_disabled_toast">Reminder notifications turned off. Existing alarms cancelled.</string>
     <string name="notifications_enabled_toast">Reminder notifications turned on.</string>
     <string name="settings_button_description">Notification settings</string>
+    <string name="theme_switch_to_light">Switch to light theme</string>
+    <string name="theme_switch_to_dark">Switch to dark theme</string>
+    <string name="theme_following_system">Following system theme</string>
+    <string name="theme_light">Light theme</string>
+    <string name="theme_dark">Dark theme</string>
 </resources>

@@ -19,7 +19,7 @@
         android:background="@drawable/bg_settings_button"
         android:contentDescription="@string/icloud_region_title"
         android:padding="11dp"
-        android:src="@drawable/ic_bell" />
+        android:src="@drawable/ic_language" />
 
     <ImageButton
         android:id="@+id/notification_button"

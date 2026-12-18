@@ -11,7 +11,25 @@
     <string name="notifications_last_synced">上次同步：%1$s</string>
     <string name="notifications_sync_now">立即同步</string>
     <string name="notifications_sync_started">正在同步…</string>
+    <string name="notification_due_now">现在到期</string>
+    <string name="notification_untitled_reminder">无标题提醒</string>
+    <string name="notifications_disclaimer">通知由 Android 根据 iReminder 最近从 iCloud 提醒事项网页读取的数据在本地生成。在 iCloud 其他设备上的更改，只有打开 iReminder 或点击立即同步后才会读取。</string>
+    <string name="notifications_exact_alarm_rationale">允许精确定时后，iReminder 可以在提醒设定的时间通知你，而不是由 Android 延后到批处理时间。</string>
+    <string name="notifications_exact_alarm_grant">允许</string>
+    <string name="notifications_exact_alarm_skip">暂时不要</string>
+    <string name="notifications_test_button">在 30 秒后测试通知</string>
+    <string name="notifications_test_scheduled">测试提醒已安排在 30 秒后发送。关闭应用并等待。</string>
+    <string name="notifications_test_title">测试提醒</string>
+    <string name="notifications_sync_unavailable">暂时无法从 iCloud 网页读取提醒事项，因此没有修改闹钟。现有提醒计划保持不变。</string>
+    <string name="notifications_sync_page_not_ready">iCloud 提醒事项页面尚未加载完成。</string>
+    <string name="notifications_sync_ok">同步完成：%1$s。</string>
+    <string name="notifications_sync_failed">同步失败：%1$s（%2$s）。现有提醒计划保持不变。</string>
     <string name="notifications_enabled_toast">已开启提醒通知。</string>
     <string name="notifications_disabled_toast">已关闭提醒通知，现有闹钟已取消。</string>
     <string name="settings_button_description">通知设置</string>
+    <string name="theme_switch_to_light">切换到浅色模式</string>
+    <string name="theme_switch_to_dark">切换到深色模式</string>
+    <string name="theme_following_system">跟随系统主题</string>
+    <string name="theme_light">浅色模式</string>
+    <string name="theme_dark">深色模式</string>
 </resources>

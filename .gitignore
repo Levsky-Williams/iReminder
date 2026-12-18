@@ -29,3 +29,9 @@ screenshots/_staging/
 # OS / editor noise
 Thumbs.db
 *.swp
+
+# Local CI exports and diagnostic logs
+logs_*/
+*.log
+build-logs/
+reports/

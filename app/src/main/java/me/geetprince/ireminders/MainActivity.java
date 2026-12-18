@@ -191,7 +191,7 @@ public class MainActivity extends AppCompatActivity {
             boolean currentlyNight = isNightMode();
             saveThemePref(currentlyNight ? "light" : "dark");
             Toast.makeText(this,
-                    currentlyNight ? "Light theme" : "Dark theme",
+                    currentlyNight ? R.string.theme_light : R.string.theme_dark,
                     Toast.LENGTH_SHORT).show();
             // saveThemePref() calls setDefaultNightMode(), which already
             // recreates this activity. Calling recreate() again here would
@@ -202,7 +202,7 @@ public class MainActivity extends AppCompatActivity {
         });
         themeButton.setOnLongClickListener(v -> {
             saveThemePref("system");
-            Toast.makeText(this, "Following system theme", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, R.string.theme_following_system, Toast.LENGTH_SHORT).show();
             return true;
         });
     }
@@ -211,7 +211,8 @@ public class MainActivity extends AppCompatActivity {
         boolean night = isNightMode();
         themeButton.setImageResource(night ? R.drawable.ic_sun : R.drawable.ic_moon);
         themeButton.setContentDescription(
-                night ? "Switch to light theme" : "Switch to dark theme");
+                night ? getString(R.string.theme_switch_to_light)
+                        : getString(R.string.theme_switch_to_dark));
     }
 
     private void saveThemePref(String mode) {
