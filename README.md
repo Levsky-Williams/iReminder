@@ -394,3 +394,10 @@ Unofficial. Independent. Open source.
 [🔒 Privacy Policy](PRIVACY.md)
 
 </div>
+# iReminder
+
+The app opens Apple’s official iCloud Reminders web application in a secure Android WebView and can schedule local Android notifications from reminders read from that page. It supports the Mainland China and International iCloud entry points, selected from the in-app region button. The default is Mainland China.
+
+The interface includes English and Simplified Chinese resources. Common Chinese and English date, time, and basic recurrence labels are parsed without storing Apple credentials or sending reminder contents to a third party.
+
+GitHub Actions is configured in `.github/workflows/build-apk.yml` for pushes, pull requests, and manual runs. It installs the configured JDK and Android SDK on a hosted Linux runner, runs JVM unit tests, builds a debug APK, and uploads the APK and test reports as artifacts. See [README.zh-CN.md](README.zh-CN.md) for Xiaomi HyperOS notification settings, signing configuration, limitations, and installation steps.

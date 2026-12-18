@@ -226,8 +226,9 @@ final class ReminderParser {
     }
 
     private static final String[] RECURRENCE_WORDS = {
-            "daily", "weekly", "monthly", "yearly", "annually",
-            "every day", "every week", "every month", "every year"
+            "daily", "weekly", "monthly", "yearly", "annually", "never",
+            "every day", "every week", "every month", "every year", "every 2 weeks",
+            "每天", "每周", "每星期", "每两周", "每2周", "每月", "每年", "不重复"
     };
 
     private static final String[] WEEKDAYS = {
@@ -248,7 +249,7 @@ final class ReminderParser {
         if (firstLine.isEmpty()) {
             return null;
         }
-        String[] parts = firstLine.split(",");
+        String[] parts = firstLine.replace('，', ',').split(",");
         String recurrence = "";
         String dateToken = null;
         String timeToken = null;
@@ -258,7 +259,7 @@ final class ReminderParser {
             if (part.isEmpty()) {
                 continue;
             }
-            String lower = part.toLowerCase(Locale.US);
+            String lower = part.toLowerCase(Locale.US).replace("，", ",");
             if (matchesAny(lower, RECURRENCE_WORDS) || matchesAny(lower, WEEKDAYS)
                     || lower.startsWith("every ")) {
                 recurrence = part;
@@ -270,6 +271,8 @@ final class ReminderParser {
             }
             if (dateToken == null) {
                 dateToken = part;
+            } else if (part.matches("\\d{4}") && !dateToken.matches(".*\\d{4}.*")) {
+                dateToken = dateToken + ", " + part;
             }
         }
         if (dateToken == null && recurrence.isEmpty()) {
@@ -312,10 +315,12 @@ final class ReminderParser {
 
         if (dateToken != null) {
             String lower = dateToken.toLowerCase(Locale.US).trim();
-            if (lower.equals("today") || lower.equals("overdue")) {
+            if (lower.equals("today") || lower.equals("overdue") || lower.equals("今天") || lower.equals("逾期")) {
                 // keep today
-            } else if (lower.equals("tomorrow")) {
+            } else if (lower.equals("tomorrow") || lower.equals("明天")) {
                 calendar.add(Calendar.DAY_OF_YEAR, 1);
+            } else if (lower.equals("yesterday") || lower.equals("昨天")) {
+                calendar.add(Calendar.DAY_OF_YEAR, -1);
             } else {
                 Integer weekday = weekdayIndex(lower);
                 if (weekday != null) {
@@ -337,12 +342,14 @@ final class ReminderParser {
     }
 
     private static Integer weekdayIndex(String lower) {
+        String[] zh = {"星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"};
+        for (int i = 0; i < zh.length; i++) if (lower.equals(zh[i]) || lower.equals("周" + (i == 6 ? "日" : String.valueOf(i + 1)))) return (i + 2) % 7;
         for (int i = 0; i < WEEKDAYS.length; i++) {
             String name = WEEKDAYS[i];
             if (lower.equals(name) || lower.startsWith(name + " ")
                     || lower.endsWith(" " + name)) {
                 // Calendar.MONDAY == 2, WEEKDAYS[0] == Monday.
-                return (i % 7) + 2;
+                return (i + 2) % 7;
             }
         }
         return null;
@@ -350,9 +357,11 @@ final class ReminderParser {
 
     /** Handles "Sep 30", "30 Sep", "Sep 30, 2026", "2026-09-30", "9/30". */
     private static boolean applyExplicitDate(Calendar calendar, String value) {
+        String normalized = value.trim().replace("年", "-").replace("月", "-").replace("日", "");
+        if (!normalized.equals(value.trim())) value = normalized;
         String[] patterns = {
                 "MMM d, yyyy", "MMM d yyyy", "d MMM, yyyy", "d MMM yyyy",
-                "MMM d", "d MMM", "yyyy-MM-dd", "M/d/yyyy", "M/d"
+                "MMM d", "d MMM", "yyyy-MM-dd", "M/d/yyyy", "M/d", "yyyy-M-d", "M-d", "M-d-yyyy"
         };
         for (String pattern : patterns) {
             try {
@@ -379,6 +388,7 @@ final class ReminderParser {
         }
         // Collapse whitespace and case so "7:30 am" and "7:30AM" are identical.
         String s = value.trim().toUpperCase(Locale.US).replaceAll("\\s+", "");
+        s = s.replace("上午", "AM").replace("下午", "PM").replace("晚上", "PM").replace("中午", "PM");
         java.util.regex.Matcher meridiem =
                 java.util.regex.Pattern.compile("^(\\d{1,2})(?::(\\d{2}))?([AP]M)$").matcher(s);
         if (meridiem.matches()) {

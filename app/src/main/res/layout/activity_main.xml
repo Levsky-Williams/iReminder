@@ -11,6 +11,17 @@
         android:layout_height="match_parent" />
 
     <ImageButton
+        android:id="@+id/region_button"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|start"
+        android:layout_margin="16dp"
+        android:background="@drawable/bg_settings_button"
+        android:contentDescription="@string/icloud_region_title"
+        android:padding="11dp"
+        android:src="@drawable/ic_bell" />
+
+    <ImageButton
         android:id="@+id/notification_button"
         android:layout_width="48dp"
         android:layout_height="48dp"

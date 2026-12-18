@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">iReminder</string>
+    <string name="icloud_region_title">iCloud service region</string>
+    <string name="icloud_region_mainland">Mainland China</string>
+    <string name="icloud_region_international">International</string>
 
     <!-- Notification settings -->
     <string name="notification_channel_name">Reminder notifications</string>

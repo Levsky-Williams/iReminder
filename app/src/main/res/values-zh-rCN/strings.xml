@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">iReminder</string>
+    <string name="icloud_region_title">iCloud 服务地区</string>
+    <string name="icloud_region_mainland">中国大陆</string>
+    <string name="icloud_region_international">国际</string>
+    <string name="notification_channel_name">提醒通知</string>
+    <string name="notification_channel_description">iReminder 为提醒事项生成的通知。</string>
+    <string name="notifications_title">通知</string>
+    <string name="notifications_toggle">定时提醒通知</string>
+    <string name="notifications_last_synced_never">上次同步：从未</string>
+    <string name="notifications_last_synced">上次同步：%1$s</string>
+    <string name="notifications_sync_now">立即同步</string>
+    <string name="notifications_sync_started">正在同步…</string>
+    <string name="notifications_enabled_toast">已开启提醒通知。</string>
+    <string name="notifications_disabled_toast">已关闭提醒通知，现有闹钟已取消。</string>
+    <string name="settings_button_description">通知设置</string>
+</resources>

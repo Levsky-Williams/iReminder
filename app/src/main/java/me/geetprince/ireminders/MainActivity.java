@@ -45,7 +45,7 @@ import android.webkit.WebViewClient;
  */
 public class MainActivity extends AppCompatActivity {
 
-    private static final String REMINDERS_URL = "https://www.icloud.com/reminders";
+    private static final String KEY_REGION = "icloud_region";
 
     private static final String PREFS = "iremember_prefs";
     private static final String KEY_THEME = "theme_mode"; // "system", "light", "dark"
@@ -59,6 +59,11 @@ public class MainActivity extends AppCompatActivity {
     private static final long SYNC_RETRY_DELAY_MILLIS = 3000L;
 
     private WebView webView;
+
+    private ICloudRegion selectedRegion() {
+        return ICloudRegion.fromStored(getSharedPreferences(PREFS, MODE_PRIVATE)
+                .getString(KEY_REGION, "mainland"));
+    }
 
     /**
      * True once the WebView reports a finished page load. Guards the
@@ -116,13 +121,14 @@ public class MainActivity extends AppCompatActivity {
         applySystemBarPadding(findViewById(R.id.root));
         setupThemeButton();
         setupNotificationButton();
+        setupRegionButton();
         configureWebView(webView);
         NotificationHelper.ensureChannel(this);
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
-            webView.loadUrl(REMINDERS_URL);
+            webView.loadUrl(selectedRegion().remindersUrl());
         }
     }
 
@@ -234,6 +240,29 @@ public class MainActivity extends AppCompatActivity {
     private void setupNotificationButton() {
         ImageButton button = findViewById(R.id.notification_button);
         button.setOnClickListener(v -> showNotificationSettings());
+    }
+
+    private void setupRegionButton() {
+        findViewById(R.id.region_button).setOnClickListener(v -> showRegionSettings());
+    }
+
+    private void showRegionSettings() {
+        String[] labels = {getString(R.string.icloud_region_mainland), getString(R.string.icloud_region_international)};
+        int checked = selectedRegion() == ICloudRegion.INTERNATIONAL ? 1 : 0;
+        new AlertDialog.Builder(this).setTitle(R.string.icloud_region_title)
+                .setSingleChoiceItems(labels, checked, (dialog, which) -> {
+                    ICloudRegion region = which == 1 ? ICloudRegion.INTERNATIONAL : ICloudRegion.MAINLAND;
+                    getSharedPreferences(PREFS, MODE_PRIVATE).edit()
+                            .putString(KEY_REGION, region == ICloudRegion.INTERNATIONAL ? "international" : "mainland").apply();
+                    pageLoadFinished = false;
+                    if (webView != null) {
+                        // WebView has one shared cookie jar. Clearing it at an
+                        // explicit region switch prevents an old regional
+                        // session from being applied to the new host.
+                        CookieManager.getInstance().removeAllCookies(value -> webView.loadUrl(region.remindersUrl()));
+                    }
+                    dialog.dismiss();
+                }).setNegativeButton(android.R.string.cancel, null).show();
     }
 
     private void showNotificationSettings() {
@@ -538,7 +567,7 @@ public class MainActivity extends AppCompatActivity {
                     return false;
                 }
                 // Keep Apple / iCloud navigation inside the app.
-                if (host.endsWith("icloud.com") || host.endsWith("apple.com")) {
+                if (ICloudRegion.isAllowedHost(host)) {
                     return false;
                 }
                 // Anything else opens in the external browser.
@@ -554,7 +583,7 @@ public class MainActivity extends AppCompatActivity {
                 if (host == null) {
                     return false;
                 }
-                if (host.endsWith("icloud.com") || host.endsWith("apple.com")) {
+                if (ICloudRegion.isAllowedHost(host)) {
                     return false;
                 }
                 Intent intent = new Intent(Intent.ACTION_VIEW, uri);
@@ -593,7 +622,7 @@ public class MainActivity extends AppCompatActivity {
                 parent.addView(replacement, 0, params);
                 webView = replacement;
                 configureWebView(webView);
-                webView.loadUrl(REMINDERS_URL);
+                webView.loadUrl(selectedRegion().remindersUrl());
                 return true;
             }
         });
