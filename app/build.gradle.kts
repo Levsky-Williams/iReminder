@@ -23,13 +23,13 @@ val releaseKeyPassword = signingValue("IREMEMINDER_KEY_PASSWORD", "IREMEMINDER_K
 android {
     namespace = "me.geetprince.ireminders"
     compileSdk {
-        version = release(37)
+        version = release(36)
     }
 
     defaultConfig {
         applicationId = "me.geetprince.ireminders"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = 36
         versionCode = 3
         versionName = "1.2.0"
     }
